@@ -1,0 +1,79 @@
+{
+  "name": "CleanPage Edge API — URL to Markdown & Lead Enrichment",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking Execute Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "targetUrl",
+              "value": "https://stripe.com"
+            }
+          ]
+        }
+      },
+      "id": "set-url",
+      "name": "Set Target URL",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://cleanpage-web-to-markdown-metadata-tech-stack.p.rapidapi.com/v1/extract",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.targetUrl }}"
+            },
+            {
+              "name": "maxLength",
+              "value": "12000"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Key",
+              "value": "YOUR_RAPIDAPI_KEY"
+            },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "cleanpage-web-to-markdown-metadata-tech-stack.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 12000
+        }
+      },
+      "id": "cleanpage-extract",
+      "name": "CleanPage Extract (Markdown + Tech Stack + Signals)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 300]
+    }
+  ],
+  "connections": {
+    "When clicking Execute Workflow": {
+      "main": [[{ "node": "Set Target URL", "type": "main", "index": 0 }]]
+    },
+    "Set Target URL": {
+      "main": [[{ "node": "CleanPage Extract (Markdown + Tech Stack + Signals)", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

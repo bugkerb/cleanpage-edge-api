@@ -66,6 +66,16 @@ print(resp.json()["data"]["techStack"])
 
 ---
 
+## Plug Into n8n & AI Agents in 60 Seconds
+
+- **n8n 1-Click Import:** Import [`examples/n8n-workflow.json`](./examples/n8n-workflow.json) into n8n and paste your `X-RapidAPI-Key` (get a free Basic key on [RapidAPI Hub](https://rapidapi.com/jiratthapol/api/cleanpage-web-to-markdown-metadata-tech-stack)).
+- **OpenAI / Agent Tool Calling:** Run [`examples/openai-tool.mjs`](./examples/openai-tool.mjs):
+  ```bash
+  RAPIDAPI_KEY=your_key node examples/openai-tool.mjs https://nextjs.org
+  ```
+
+---
+
 ## Architecture & Security
 
 - **Zero Runtime Dependencies:** Single-pass linear HTML tokenizer + Markdown serializer + declarative tech-stack catalog (`src/core/`), built to stay within Cloudflare Workers' 10ms CPU free-tier budget.
