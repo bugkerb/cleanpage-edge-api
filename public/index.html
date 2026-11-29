@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CleanPage Edge API — URL to LLM Markdown, Metadata &amp; Tech-Stack Inspector</title>
+  <meta name="description" content="Zero-proxy Cloudflare Edge API for AI Agents, RAG pipelines, and lead enrichment. Turn any URL into clean Markdown, JSON-LD, OpenGraph, tech stack &amp; contact signals in milliseconds." />
+  <meta property="og:title" content="CleanPage Edge API — Web-to-Markdown &amp; Intelligence API" />
+  <meta property="og:description" content="Clean LLM-ready Markdown, Schema.org JSON-LD, tech-stack fingerprinting, and contact signals at the edge. Starts free." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #182030;
+      --border: #253047;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --accent: #34d399;
+      --accent-2: #60a5fa;
+      --warn: #fbbf24;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header.nav {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 14, 20, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; color: var(--text); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid transparent; cursor: pointer; transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #052014; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600;
+      color: var(--accent); background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.12; letter-spacing: -0.03em; margin: 0 auto 18px; max-width: 820px; }
+    .sub { font-size: 1.12rem; color: var(--muted); max-width: 680px; margin: 0 auto 28px; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 42px; }
+    .metrics {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; max-width: 820px; margin: 0 auto;
+    }
+    .metric { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+    .metric strong { display: block; font-size: 1.25rem; color: var(--text); }
+    .metric span { font-size: 0.84rem; color: var(--muted); }
+    section { padding: 52px 0; }
+    .section-title { font-size: 1.65rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .section-desc { color: var(--muted); margin: 0 0 28px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; display: flex; align-items: center; justify-content: space-between; }
+    .badge { font-family: var(--mono); font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); color: var(--accent-2); border: 1px solid var(--border); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .playground {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .controls input, .controls select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 0.94rem; font-family: var(--mono);
+    }
+    .controls input { flex: 1 1 280px; min-width: 220px; }
+    .controls select { min-width: 170px; }
+    .status-bar { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    pre.output {
+      background: #07090e; border: 1px solid var(--border); border-radius: 8px; padding: 16px;
+      overflow-x: auto; max-height: 420px; font-family: var(--mono); font-size: 0.84rem; margin: 0; white-space: pre-wrap; word-break: break-word;
+    }
+    .price-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.25); }
+    .price { font-size: 2.1rem; font-weight: 800; margin: 10px 0 4px; }
+    .price small { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    ul.check { list-style: none; padding: 0; margin: 16px 0 22px; display: grid; gap: 8px; font-size: 0.92rem; color: var(--muted); }
+    ul.check li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 12px; border-radius: 6px; font-family: var(--mono); font-size: 0.82rem; cursor: pointer;
+    }
+    .tab-btn.active { color: var(--text); border-color: var(--accent-2); }
+    footer { border-top: 1px solid var(--border); padding: 30px 0 44px; color: var(--muted); font-size: 0.88rem; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#"><span class="dot"></span> CleanPage Edge API</a>
+      <nav class="nav-links">
+        <a href="#playground">Live Playground</a>
+        <a href="#endpoints">Endpoints</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/openapi.json">OpenAPI Spec</a>
+        <a href="https://github.com/bugkerb/cleanpage-edge-api" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <a class="btn btn-primary" href="#pricing">Get API Key</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill">Zero-Proxy Edge Intelligence · Sub-150ms Global Cache</div>
+      <h1>Turn Any Public URL Into Clean LLM Markdown, Metadata &amp; Tech-Stack Signals</h1>
+      <p class="sub">
+        Built for AI Agents, RAG pipelines, n8n/Make workflows, and SEO enrichment.
+        One fast edge request strips cookie/nav clutter, parses Schema.org JSON-LD, fingerprints tech stacks, and extracts public contact signals.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#playground">Try Live Sandbox</a>
+        <a class="btn btn-secondary" href="/openapi.json">Download OpenAPI 3.0</a>
+        <a class="btn btn-secondary" href="#pricing">View RapidAPI Tiers ($0 / $9 / $29)</a>
+      </div>
+      <div class="metrics">
+        <div class="metric"><strong>4 Endpoints</strong><span>Markdown, Meta, Inspect, Extract</span></div>
+        <div class="metric"><strong>0 Headless Browsers</strong><span>Pure streaming edge parser</span></div>
+        <div class="metric"><strong>SSRF Hardened</strong><span>Private IP &amp; redirect guard</span></div>
+        <div class="metric"><strong>5-Min Edge Cache</strong><span>Instant HITs via Cache API</span></div>
+      </div>
+    </section>
+
+    <section id="playground">
+      <h2 class="section-title">Interactive Edge Playground</h2>
+      <p class="section-desc">Test directly against this deployment (public sandbox rate-limited at 15 req/min).</p>
+      <div class="playground">
+        <div class="controls">
+          <select id="endpointSelect" aria-label="API Endpoint">
+            <option value="/v1/markdown">GET /v1/markdown</option>
+            <option value="/v1/metadata">GET /v1/metadata</option>
+            <option value="/v1/inspect">GET /v1/inspect</option>
+            <option value="/v1/extract">GET /v1/extract (All-in-One)</option>
+          </select>
+          <input id="urlInput" type="url" value="https://example.com" placeholder="https://example.com" aria-label="Target URL" />
+          <button id="runBtn" class="btn btn-primary" type="button">Run Edge Request</button>
+        </div>
+        <div class="status-bar">
+          <span id="statusText">Ready — click Run Edge Request</span>
+          <span id="latencyText"></span>
+        </div>
+        <pre id="outputBox" class="output">{
+  "tip": "Pick an endpoint above and click 'Run Edge Request' to inspect live output."
+}</pre>
+      </div>
+    </section>
+
+    <section id="endpoints">
+      <h2 class="section-title">Four Focused Edge Endpoints</h2>
+      <p class="section-desc">Supports both cacheable <code>GET</code> queries and <code>POST</code> JSON payloads, with CORS and OpenAPI 3.0.3 out of the box.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Web-to-Clean-Markdown <span class="badge">/v1/markdown</span></h3>
+          <p>Focuses on <code>&lt;main&gt;</code> or primary <code>&lt;article&gt;</code>, strips scripts/nav/footer/cookie banners, converts tables &amp; fenced code blocks, resolves relative URLs, and computes word count + estimated LLM tokens.</p>
+        </div>
+        <div class="card">
+          <h3>Structured Metadata &amp; JSON-LD <span class="badge">/v1/metadata</span></h3>
+          <p>Extracts normalized Title, Description, Canonical, Language, Favicon, OpenGraph, Twitter Cards, RSS/Atom feeds, hreflang links, and parsed Schema.org JSON-LD objects.</p>
+        </div>
+        <div class="card">
+          <h3>Tech-Stack &amp; Contact Inspector <span class="badge">/v1/inspect</span></h3>
+          <p>Detects frameworks (Next.js, Astro, React, Vue), CMS/ecommerce (Shopify, WordPress, Webflow), CDNs, analytics, Stripe/LemonSqueezy, public emails, social profiles, key pages, and HTTP security posture.</p>
+        </div>
+        <div class="card">
+          <h3>All-in-One Agent Payload <span class="badge">/v1/extract</span></h3>
+          <p>Combines Markdown + Metadata + Tech-Stack + Contact Signals into a single low-latency JSON payload to cut AI agent tool calls in half.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="snippets">
+      <h2 class="section-title">Drop-In Code Examples</h2>
+      <p class="section-desc">Works with RapidAPI headers (<code>X-RapidAPI-Key</code>) or Direct API Keys (<code>X-API-Key</code>).</p>
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-btn active" data-lang="curl" type="button">cURL</button>
+          <button class="tab-btn" data-lang="js" type="button">JavaScript / Node</button>
+          <button class="tab-btn" data-lang="python" type="button">Python</button>
+        </div>
+        <pre id="snippetBox" class="output"></pre>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="section-title">Simple Developer Pricing</h2>
+      <p class="section-desc">Zero setup fees. Subscribe via RapidAPI Hub or purchase a Direct Edge Key with zero gateway overhead.</p>
+      <div class="grid-3">
+        <div class="card price-card">
+          <div>
+            <h3>Basic <span class="badge">FREE</span></h3>
+            <div class="price">$0 <small>/ month</small></div>
+            <p>Ideal for prototypes, hobby bots, and testing integrations.</p>
+            <ul class="check">
+              <li>300 requests / month</li>
+              <li>30 requests / minute</li>
+              <li>All 4 endpoints included</li>
+              <li>Clean Markdown + JSON-LD + Tech Stack</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="#playground">Start Testing Free</a>
+        </div>
+
+        <div class="card price-card featured">
+          <div>
+            <h3>Pro <span class="badge">POPULAR</span></h3>
+            <div class="price">$9 <small>/ month</small></div>
+            <p>Built for production AI agents, n8n/Make workflows, and indie SaaS.</p>
+            <ul class="check">
+              <li>15,000 requests / month</li>
+              <li>120 requests / minute</li>
+              <li>5-min edge caching + refresh bypass</li>
+              <li>POST JSON &amp; raw text/markdown output</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="https://rapidapi.com" target="_blank" rel="noopener">Subscribe on RapidAPI</a>
+        </div>
+
+        <div class="card price-card">
+          <div>
+            <h3>Ultra <span class="badge">SCALE</span></h3>
+            <div class="price">$29 <small>/ month</small></div>
+            <p>For RAG ingestion pipelines, SEO crawlers, and B2B enrichment tools.</p>
+            <ul class="check">
+              <li>100,000 requests / month</li>
+              <li>600 requests / minute</li>
+              <li>Priority edge routing</li>
+              <li>Direct API Key option available</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="https://rapidapi.com" target="_blank" rel="noopener">Get Ultra on RapidAPI</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>CleanPage Edge API v1.0.0 · Built on Cloudflare Workers</span>
+      <span><a href="/health">/health</a> · <a href="/openapi.json">/openapi.json</a> · <a href="https://github.com/bugkerb/cleanpage-edge-api" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const origin = window.location.origin;
+      const snippets = {
+        curl: `curl -s "${origin}/v1/markdown?url=https://example.com" \\\n  -H "X-API-Key: YOUR_API_KEY"`,
+        js: `const res = await fetch(\n  "${origin}/v1/extract?url=" + encodeURIComponent("https://example.com"),\n  { headers: { "X-API-Key": "YOUR_API_KEY" } }\n);\nconst { data } = await res.json();\nconsole.log(data.content.markdown, data.techStack);`,
+        python: `import requests\n\nres = requests.get(\n    "${origin}/v1/markdown",\n    params={"url": "https://example.com"},\n    headers={"X-API-Key": "YOUR_API_KEY"},\n    timeout=10,\n)\nprint(res.json()["data"]["markdown"])`
+      };
+
+      const snippetBox = document.getElementById("snippetBox");
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      function setTab(lang) {
+        snippetBox.textContent = snippets[lang];
+        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+      }
+      tabBtns.forEach((b) => b.addEventListener("click", () => setTab(b.dataset.lang)));
+      setTab("curl");
+
+      const runBtn = document.getElementById("runBtn");
+      const endpointSelect = document.getElementById("endpointSelect");
+      const urlInput = document.getElementById("urlInput");
+      const statusText = document.getElementById("statusText");
+      const latencyText = document.getElementById("latencyText");
+      const outputBox = document.getElementById("outputBox");
+
+      async function runPlayground() {
+        const endpoint = endpointSelect.value;
+        const target = urlInput.value.trim();
+        if (!target) return;
+
+        runBtn.disabled = true;
+        statusText.textContent = `Fetching ${endpoint}?url=${target}...`;
+        latencyText.textContent = "";
+        const started = performance.now();
+
+        try {
+          const res = await fetch(`${endpoint}?url=${encodeURIComponent(target)}`);
+          const elapsed = Math.round(performance.now() - started);
+          const cacheHeader = res.headers.get("x-cache") || "-";
+          const remaining = res.headers.get("x-ratelimit-remaining") || "-";
+          const text = await res.text();
+          let formatted = text;
+          try {
+            formatted = JSON.stringify(JSON.parse(text), null, 2);
+          } catch {}
+          statusText.textContent = `HTTP ${res.status} · X-Cache: ${cacheHeader} · RateLimit Remaining: ${remaining}`;
+          latencyText.textContent = `${elapsed}ms`;
+          outputBox.textContent = formatted;
+        } catch (err) {
+          statusText.textContent = "Request failed";
+          outputBox.textContent = String(err);
+        } finally {
+          runBtn.disabled = false;
+        }
+      }
+
+      runBtn.addEventListener("click", runPlayground);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+name = "cleanpage-edge-api"
+main = "src/worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/v1/*", "/api", "/health", "/openapi.json"]
+
+[vars]
+ALLOW_PUBLIC_DEMO = "true"
+REQUIRE_AUTH = "false"
+DEMO_RATE_LIMIT_PER_MIN = "15"
+FETCH_TIMEOUT_MS = "8000"
+
+# Set production secrets via CLI before locking down RapidAPI / direct keys:
+#   npx wrangler secret put RAPIDAPI_PROXY_SECRET
+#   npx wrangler secret put API_KEYS
+# And set REQUIRE_AUTH = "true" in production when serving strictly behind RapidAPI/direct keys.
