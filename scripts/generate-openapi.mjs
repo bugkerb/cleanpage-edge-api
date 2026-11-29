@@ -6,7 +6,7 @@ import { buildOpenApiSpec } from "../src/docs/openapi.js";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, "..");
 
-const specJson = JSON.stringify(buildOpenApiSpec("https://cleanpage-edge-api.workers.dev"), null, 2) + "\n";
+const specJson = JSON.stringify(buildOpenApiSpec("https://cleanpage-edge-api.jiratthapol.workers.dev"), null, 2) + "\n";
 
 for (const relPath of ["public/openapi.json", "rapidapi/openapi-rapidapi.json"]) {
   const fullPath = resolve(rootDir, relPath);

@@ -148,7 +148,7 @@
 
     <section id="playground">
       <h2 class="section-title">Interactive Edge Playground</h2>
-      <p class="section-desc">Test directly against this deployment (public sandbox rate-limited at 15 req/min).</p>
+      <p class="section-desc">Test directly against this deployment (public sandbox rate-limited at 10 req/min).</p>
       <div class="playground">
         <div class="controls">
           <select id="endpointSelect" aria-label="API Endpoint">
@@ -237,7 +237,7 @@
               <li>POST JSON &amp; raw text/markdown output</li>
             </ul>
           </div>
-          <a class="btn btn-primary" href="https://rapidapi.com" target="_blank" rel="noopener">Subscribe on RapidAPI</a>
+          <a class="btn btn-primary" href="https://rapidapi.com/jiratthapol/api/cleanpage-web-to-markdown-metadata-tech-stack" target="_blank" rel="noopener">Subscribe on RapidAPI</a>
         </div>
 
         <div class="card price-card">
@@ -252,7 +252,7 @@
               <li>Direct API Key option available</li>
             </ul>
           </div>
-          <a class="btn btn-secondary" href="https://rapidapi.com" target="_blank" rel="noopener">Get Ultra on RapidAPI</a>
+          <a class="btn btn-secondary" href="https://rapidapi.com/jiratthapol/api/cleanpage-web-to-markdown-metadata-tech-stack" target="_blank" rel="noopener">Get Ultra on RapidAPI</a>
         </div>
       </div>
     </section>
@@ -267,11 +267,13 @@
 
   <script>
     (function () {
-      const origin = window.location.origin;
+      const WORKER_API_BASE = "https://cleanpage-edge-api.jiratthapol.workers.dev";
+      const isStaticPagesHost = window.location.hostname.endsWith(".pages.dev");
+      const apiBase = isStaticPagesHost ? WORKER_API_BASE : window.location.origin;
       const snippets = {
-        curl: `curl -s "${origin}/v1/markdown?url=https://example.com" \\\n  -H "X-API-Key: YOUR_API_KEY"`,
-        js: `const res = await fetch(\n  "${origin}/v1/extract?url=" + encodeURIComponent("https://example.com"),\n  { headers: { "X-API-Key": "YOUR_API_KEY" } }\n);\nconst { data } = await res.json();\nconsole.log(data.content.markdown, data.techStack);`,
-        python: `import requests\n\nres = requests.get(\n    "${origin}/v1/markdown",\n    params={"url": "https://example.com"},\n    headers={"X-API-Key": "YOUR_API_KEY"},\n    timeout=10,\n)\nprint(res.json()["data"]["markdown"])`
+        curl: `curl -s "${apiBase}/v1/markdown?url=https://example.com" \\\n  -H "X-API-Key: YOUR_API_KEY"`,
+        js: `const res = await fetch(\n  "${apiBase}/v1/extract?url=" + encodeURIComponent("https://example.com"),\n  { headers: { "X-API-Key": "YOUR_API_KEY" } }\n);\nconst { data } = await res.json();\nconsole.log(data.content.markdown, data.techStack);`,
+        python: `import requests\n\nres = requests.get(\n    "${apiBase}/v1/markdown",\n    params={"url": "https://example.com"},\n    headers={"X-API-Key": "YOUR_API_KEY"},\n    timeout=10,\n)\nprint(res.json()["data"]["markdown"])`
       };
 
       const snippetBox = document.getElementById("snippetBox");
@@ -301,7 +303,7 @@
         const started = performance.now();
 
         try {
-          const res = await fetch(`${endpoint}?url=${encodeURIComponent(target)}`);
+          const res = await fetch(`${apiBase}${endpoint}?url=${encodeURIComponent(target)}`);
           const elapsed = Math.round(performance.now() - started);
           const cacheHeader = res.headers.get("x-cache") || "-";
           const remaining = res.headers.get("x-ratelimit-remaining") || "-";

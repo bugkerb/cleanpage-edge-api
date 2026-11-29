@@ -14,7 +14,7 @@
   },
   "servers": [
     {
-      "url": "https://cleanpage-edge-api.workers.dev",
+      "url": "https://cleanpage-edge-api.jiratthapol.workers.dev",
       "description": "Production Edge Endpoint"
     }
   ],

@@ -5,7 +5,7 @@
 - **Category:** `Data` (Secondary tags: `AI`, `Web Scraping`, `SEO`, `Developer Tools`)
 - **Short Description (<= 160 chars):**
   `Turn any public URL into clean LLM-ready Markdown, Schema.org JSON-LD, OpenGraph, tech stack & contact signals in one edge API call. Zero-proxy fast.`
-- **Base URL:** `https://<your-worker>.workers.dev` *(update after `npx wrangler deploy`)*
+- **Base URL:** `https://cleanpage-edge-api.jiratthapol.workers.dev`
 - **OpenAPI Import File:** `rapidapi/openapi-rapidapi.json`
 
 ---

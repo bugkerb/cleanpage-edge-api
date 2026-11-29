@@ -3,7 +3,9 @@
 > **Zero-proxy Cloudflare Edge API for AI Agents, RAG Pipelines & Web Intelligence**
 > Turn any public URL into clean LLM-ready Markdown, OpenGraph/Schema.org JSON-LD metadata, tech-stack fingerprints, and public contact/social signals in milliseconds.
 >
-> **Live Sandbox & Docs:** https://edge-micro-api.vercel.app
+> **Live Sandbox & Docs:** https://cleanpage-landing.pages.dev
+> **RapidAPI Hub ($0 / $9 / $29):** https://rapidapi.com/jiratthapol/api/cleanpage-web-to-markdown-metadata-tech-stack
+> **Cloudflare Edge Worker:** https://cleanpage-edge-api.jiratthapol.workers.dev
 
 [![Zero Dependencies](https://img.shields.io/badge/runtime%20deps-0-34d399)](#architecture)
 [![Cloudflare Workers](https://img.shields.io/badge/edge-Cloudflare%20Workers-f38020)](#deploy-to-cloudflare-workers--pages)

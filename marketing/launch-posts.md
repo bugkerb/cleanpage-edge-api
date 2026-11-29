@@ -12,7 +12,7 @@ Built a zero-proxy Edge API that turns any public URL into clean LLM-ready Markd
 
 No headless Chromium. No $50/mo scraper bills. Runs on Cloudflare Workers Free Tier.
 
-Live sandbox + OpenAPI 3.0 spec: https://edge-micro-api.vercel.app
+Live sandbox + OpenAPI 3.0 spec: https://cleanpage-landing.pages.dev
 
 Here's what it returns in 1 call 🧵👇
 
@@ -43,7 +43,8 @@ Open-source core + hosted API on RapidAPI:
 - Pro: $9/mo (15k reqs)
 - Ultra: $29/mo (100k reqs)
 
-Try the live playground with zero signup: https://edge-micro-api.vercel.app
+Try the live playground with zero signup: https://cleanpage-landing.pages.dev
+RapidAPI ($0 / $9 / $29): https://rapidapi.com/jiratthapol/api/cleanpage-web-to-markdown-metadata-tech-stack
 GitHub: https://github.com/bugkerb/cleanpage-edge-api
 
 ---
@@ -71,7 +72,8 @@ So I built **CleanPage Edge API** — a zero-dependency, zero-proxy edge microse
 - Doesn't pretend to bypass Cloudflare Turnstile/CAPTCHAs — detects anti-bot challenges (`422`) and empty JS-only SPA roots (`js_rendered_shell_detected` warning) cleanly.
 
 **Live Playground & Code:**
-- Live Demo: https://edge-micro-api.vercel.app
+- Live Demo: https://cleanpage-landing.pages.dev
+- RapidAPI Hub ($0 Basic / $9 Pro / $29 Ultra): https://rapidapi.com/jiratthapol/api/cleanpage-web-to-markdown-metadata-tech-stack
 - GitHub + OpenAPI 3.0 Spec: https://github.com/bugkerb/cleanpage-edge-api
 - Hosted tiers start free ($0 Basic / $9 Pro / $29 Ultra) on RapidAPI.
 
@@ -93,7 +95,8 @@ Sharing a micro-SaaS / OSS edge tool I just shipped: **CleanPage Edge API**.
 4. **Edge caching without KV costs:** Uses `caches.default` with normalized cache keys (ignoring auth headers) so repeated fetches return in ~15ms (`X-Cache: HIT`).
 
 Live playground + full source + unit/live tests are here:
-- Live Sandbox: https://edge-micro-api.vercel.app
+- Live Sandbox: https://cleanpage-landing.pages.dev
+- Hosted API on RapidAPI: https://rapidapi.com/jiratthapol/api/cleanpage-web-to-markdown-metadata-tech-stack
 - Repo: https://github.com/bugkerb/cleanpage-edge-api
 
 Curious how other devs handle HTML boilerplate stripping without pulling in Readability + a full DOM implementation!
